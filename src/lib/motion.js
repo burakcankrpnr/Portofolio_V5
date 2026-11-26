@@ -36,13 +36,42 @@ export function useSmoothScroll() {
   }, []);
 }
 
+/** Sayfanın en üstüne kaydırır (Lenis varsa onun üzerinden). */
+export function scrollToTop({ immediate = false } = {}) {
+  const reduce = prefersReducedMotion();
+  const goNow = immediate || reduce;
+
+  if (lenis) {
+    lenis.scrollTo(0, {
+      immediate: goNow,
+      duration: goNow ? 0 : 1.35,
+      force: true,
+      lock: true,
+    });
+    return;
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: goNow ? "auto" : "smooth",
+  });
+}
+
 /** Bölüme kaydırır; sabit menü için üstten pay bırakır. */
 export function scrollToId(id, { offset = -72, immediate = false } = {}) {
   const el = document.getElementById(id);
-  if (!el) return;
+  if (!el) {
+    scrollToTop({ immediate });
+    return;
+  }
 
   if (lenis) {
-    lenis.scrollTo(el, { offset, immediate, duration: 1.2 });
+    lenis.scrollTo(el, {
+      offset,
+      immediate: immediate || prefersReducedMotion(),
+      duration: 1.2,
+      force: true,
+    });
     return;
   }
 
