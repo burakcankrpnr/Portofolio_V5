@@ -17,6 +17,7 @@ const CardProject = ({
   GooglePlayLink,
   AppStoreBadge,
   GooglePlayBadge,
+  PreviewBlur = false,
   featured = false,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -39,7 +40,12 @@ const CardProject = ({
         }`}
       >
         {ProjectLink ? (
-          <WebsitePreview url={ProjectLink} title={Title} fallbackImg={Img} />
+          <WebsitePreview
+            url={ProjectLink}
+            title={Title}
+            fallbackImg={Img}
+            blurred={PreviewBlur}
+          />
         ) : (
           <img src={Img} alt={Title} className="h-full w-full object-cover" />
         )}
@@ -127,5 +133,6 @@ CardProject.propTypes = {
   GooglePlayLink: PropTypes.string,
   AppStoreBadge: PropTypes.string,
   GooglePlayBadge: PropTypes.string,
+  PreviewBlur: PropTypes.bool,
   featured: PropTypes.bool,
 };

@@ -217,7 +217,9 @@ const Home = ({ ready = Promise.resolve() }) => {
                     alt={`${p.Title} sitesinin ana sayfası`}
                     loading="lazy"
                     draggable={false}
-                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className={`h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
+                      p.PreviewBlur ? "scale-110 blur-md" : ""
+                    }`}
                   />
                 </div>
                 <div className="mt-3 flex items-baseline justify-between gap-4 text-sm">

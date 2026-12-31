@@ -53,8 +53,8 @@ export default function Portofolio() {
             Seçilmiş işler
           </h2>
           <p className="max-w-[44ch] text-[17px] leading-relaxed text-sis md:col-span-5">
-            Hepsi yayında. Görselin üzerine gelerek ya da dokunarak sitenin tamamını
-            gezebilirsiniz.
+            Görselin üzerine gelerek ya da dokunarak sitenin tamamını
+            gezebilirsiniz. Yayına hazırlanan işlerin önizlemesi bulanık durur.
           </p>
         </div>
 

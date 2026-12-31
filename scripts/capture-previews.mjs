@@ -53,8 +53,18 @@ const resolveChrome = async () => {
 
 const loadSitesFromPortfolio = async () => {
   const source = await readFile(portfolioPath, "utf8");
+  const skipHosts = new Set();
+
+  for (const block of source.split(/\n  \{/)) {
+    if (!/SkipCapture:\s*true/.test(block)) continue;
+    const match = block.match(/Link:\s*"(https:\/\/[^"]+)"/);
+    if (match) skipHosts.add(hostnameFrom(match[1]).toLowerCase());
+  }
+
   const matches = [...source.matchAll(/Link:\s*"(https:\/\/[^"]+)"/g)];
-  return [...new Set(matches.map((match) => match[1]))];
+  return [...new Set(matches.map((match) => match[1]))].filter(
+    (url) => !skipHosts.has(hostnameFrom(url).toLowerCase())
+  );
 };
 
 const isChallengePage = async (page) => {

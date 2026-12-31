@@ -21,6 +21,26 @@ export const myWebsites = [
     GooglePlayBadge: "/googleplay-badge.webp",
   },
   {
+    id: 13,
+    Title: "Üniforma Fabrikası",
+    Img: "/stylingpark.png",
+    Company: "StylingPark",
+    CompanyLink: COMPANY_LINKS.stylingPark,
+    Description:
+      "Logo baskılı üniforma ve iş kıyafeti platformu - StylingPark bünyesinde otel, restoran, sağlık, güvenlik, fabrika, okul ve spa üniformaları için e-ticaret ve tasarım stüdyosu geliştirildi. Müşteri sektörünü seçer, logoyu ürüne yerleştirir, canlı fiyat ve toplu indirimle sipariş verir. DTF tabaka oluşturucu, 600 DPI baskı kontrolü, 3D Secure ödeme ve kargo akışı tek yerde toplandı.",
+    Link: "https://uniformafabrikasi.com/",
+  },
+  {
+    id: 14,
+    Title: "İlan Antalya",
+    Img: "/previews/ilanantalya.com.jpg",
+    Description:
+      "Antalya içi ilan platformu - İnsanların emlak, vasıta, elektronik ve iş gibi ilanlarını yayınlayıp kategori, ilçe ve fiyata göre arayabildiği yerel bir alım-satım ve kiralama sitesi. Aynı iş, yalnızca Antalya içi. Henüz yayına alınmadığı için önizleme şimdilik bulanık gösteriliyor.",
+    Link: "https://ilanantalya.com/",
+    PreviewBlur: true,
+    SkipCapture: true,
+  },
+  {
     id: 11,
     Title: "Mavelone",
     Img: "/stylingpark.png",
@@ -37,7 +57,7 @@ export const myWebsites = [
     Company: "Acc Studio",
     CompanyLink: COMPANY_LINKS.accStudio,
     Description:
-      "Habbo Topluluk Platformu - Habbo Polis Özel Harekât (PÖH) için oda takibi, rozet mağazası, rütbe sistemi ve şirket paneli içeren tam özellikli web platformu. Motto doğrulamalı kayıt, Discord entegrasyonu ve yönetim paneli ile topluluk operasyonları tek çatı altında toplandı. Kullanıcı girişleri, veri güvenliği ve yönetici kontrolü ile tüm sistem tek panelden yönetilebilir hale getirildi.",
+      "Habbo Topluluk Platformu - Habbo Polis Özel Harekât (PÖH) için yenilenen şirket sitesi. Oda ve mesai takibi, telsiz, haberler, rozet mağazası, rütbe ve maaş sistemi, ekip başvuruları ve yönetim paneli tek çatıda. Motto doğrulamalı kayıt, Discord entegrasyonu ve canlı şirket durumu ile topluluk operasyonları yönetiliyor.",
     Link: "https://habbopoh.com/",
   },
   {
@@ -106,4 +126,4 @@ export const myWebsites = [
   },
 ];
 
-export const PROJECT_COUNT = myWebsites.length;
+export const PROJECT_COUNT = myWebsites.filter((p) => !p.PreviewBlur).length;

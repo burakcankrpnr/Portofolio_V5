@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import PropTypes from "prop-types";
 import { previewFileFromUrl } from "../lib/preview";
 
 
@@ -6,7 +7,7 @@ import { previewFileFromUrl } from "../lib/preview";
  * Yerel /previews/*.jpg gösterir.
  * Cache'den gelen görsellerde onLoad kaçmasın diye complete kontrolü var.
  */
-const WebsitePreview = ({ url, title, fallbackImg }) => {
+const WebsitePreview = ({ url, title, fallbackImg, blurred = false }) => {
   const frameRef = useRef(null);
   const imageRef = useRef(null);
   const [isActive, setIsActive] = useState(false);
@@ -101,13 +102,13 @@ const WebsitePreview = ({ url, title, fallbackImg }) => {
         ref={frameRef}
         className="relative min-h-0 flex-1 overflow-hidden"
         onMouseEnter={() => {
-          if (!ready) return;
+          if (!ready || blurred) return;
           measureScroll();
           if (canHover) setIsActive(true);
         }}
         onMouseLeave={() => canHover && setIsActive(false)}
         onClick={() => {
-          if (!ready || canHover) return;
+          if (!ready || canHover || blurred) return;
           measureScroll();
           setIsActive((current) => !current);
         }}
@@ -133,9 +134,9 @@ const WebsitePreview = ({ url, title, fallbackImg }) => {
               // Son çare: kırık görselde spinner yerine boş bırakma
               setReady(true);
             }}
-            className={`absolute left-0 top-0 w-full max-w-none cursor-pointer will-change-transform select-none ${
+            className={`absolute left-0 top-0 w-full max-w-none will-change-transform select-none ${
               ready ? "opacity-100" : "opacity-0"
-            }`}
+            } ${blurred ? "scale-110 cursor-default blur-md" : "cursor-pointer"}`}
             style={{
               height: "auto",
               transform: isActive
@@ -163,11 +164,17 @@ const WebsitePreview = ({ url, title, fallbackImg }) => {
               }`}
             >
               <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/70 px-3 py-1.5 text-white shadow-lg backdrop-blur-md">
-                <span className="relative flex h-6 w-4 items-start justify-center rounded-full border border-white/80 pt-1">
-                  <span className="preview-mouse-wheel h-1.5 w-0.5 rounded-full bg-white" />
-                </span>
+                {!blurred && (
+                  <span className="relative flex h-6 w-4 items-start justify-center rounded-full border border-white/80 pt-1">
+                    <span className="preview-mouse-wheel h-1.5 w-0.5 rounded-full bg-white" />
+                  </span>
+                )}
                 <span className="text-[11px] font-medium tracking-wide text-white/90">
-                  {canHover ? "Gezmek için üzerine gel" : "Gezmek için dokun"}
+                  {blurred
+                    ? "Yakında"
+                    : canHover
+                      ? "Gezmek için üzerine gel"
+                      : "Gezmek için dokun"}
                 </span>
               </div>
             </div>
@@ -186,3 +193,10 @@ const WebsitePreview = ({ url, title, fallbackImg }) => {
 };
 
 export default WebsitePreview;
+
+WebsitePreview.propTypes = {
+  url: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+  fallbackImg: PropTypes.string,
+  blurred: PropTypes.bool,
+};
